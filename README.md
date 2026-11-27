@@ -20,9 +20,24 @@ pokedex/
 └── README.md
 ```
 
+## Configuração do MongoDB Atlas
+
+1. Crie uma conta/cluster no [MongoDB Atlas](https://www.mongodb.com/atlas).
+2. Em **Database Access**, crie um usuário com senha para a aplicação.
+3. Em **Network Access**, libere o IP da sua máquina (ou `0.0.0.0/0` apenas para desenvolvimento local, com cautela).
+4. Em **Database > Connect > Drivers**, copie a string de conexão (formato `mongodb+srv://...`).
+5. Crie um arquivo `.env` na raiz (não versionado) a partir do `.env.example`:
+
+```env
+MONGODB_URI=mongodb+srv://<usuario>:<senha>@<cluster>.mongodb.net/?retryWrites=true&w=majority
+MONGODB_DATABASE=pokedex
+```
+
+> Nunca commite credenciais reais. O backend lê `MONGODB_URI` e `MONGODB_DATABASE` via variáveis de ambiente.
+
 ## Status
 
-Projeto em construção. As instruções completas de execução, configuração do MongoDB Atlas, seed, endpoints e modelagem serão documentadas na finalização.
+Projeto em construção. As instruções completas de execução, seed, endpoints e modelagem serão documentadas na finalização.
 
 ## Autoria
 
