@@ -2,6 +2,9 @@ package com.pokedex;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+
+import com.pokedex.repository.PokemonRepository;
 
 @SpringBootTest(properties = {
         "spring.autoconfigure.exclude="
@@ -10,6 +13,9 @@ import org.springframework.boot.test.context.SpringBootTest;
                 + "org.springframework.boot.autoconfigure.data.mongo.MongoRepositoriesAutoConfiguration"
 })
 class PokedexApplicationTests {
+
+    @MockitoBean
+    private PokemonRepository pokemonRepository;
 
     @Test
     void contextLoads() {
