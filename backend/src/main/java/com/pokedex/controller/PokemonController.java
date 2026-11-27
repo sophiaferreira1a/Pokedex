@@ -13,8 +13,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.pokedex.dto.PokemonRequest;
 import com.pokedex.model.Pokemon;
 import com.pokedex.service.PokemonService;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/pokemons")
@@ -37,20 +40,34 @@ public class PokemonController {
     }
 
     @PostMapping
-    public ResponseEntity<Pokemon> create(@RequestBody Pokemon pokemon) {
-        Pokemon created = service.create(pokemon);
+    public ResponseEntity<Pokemon> create(@Valid @RequestBody PokemonRequest request) {
+        Pokemon created = service.create(toModel(request));
         URI location = URI.create("/api/pokemons/" + created.getId());
         return ResponseEntity.created(location).body(created);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Pokemon> update(@PathVariable Integer id, @RequestBody Pokemon pokemon) {
-        return ResponseEntity.ok(service.update(id, pokemon));
+    public ResponseEntity<Pokemon> update(@PathVariable Integer id, @Valid @RequestBody PokemonRequest request) {
+        return ResponseEntity.ok(service.update(id, toModel(request)));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Integer id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    private Pokemon toModel(PokemonRequest request) {
+        Pokemon pokemon = new Pokemon();
+        pokemon.setId(request.getId());
+        pokemon.setName(request.getName());
+        pokemon.setHp(request.getHp());
+        pokemon.setAttack(request.getAttack());
+        pokemon.setDefense(request.getDefense());
+        pokemon.setSpecialAttack(request.getSpecialAttack());
+        pokemon.setSpecialDefense(request.getSpecialDefense());
+        pokemon.setSpeed(request.getSpeed());
+        pokemon.setTypes(request.getTypes());
+        return pokemon;
     }
 }
