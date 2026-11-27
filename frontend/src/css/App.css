@@ -1,6 +1,7 @@
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 .app__main { width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16px; flex: 1; }
 .app__count { color: var(--muted); margin: 8px 0 16px; font-size: 0.9rem; }
+.app__actions { margin: 12px 0 8px; display: flex; justify-content: flex-end; }
 .app__footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 20px; }
 .app__status { text-align: center; padding: 32px 16px; color: var(--muted); }
 .app__status--error { color: #b91c1c; display: grid; gap: 12px; justify-items: center; }

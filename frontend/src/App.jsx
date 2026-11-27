@@ -5,7 +5,8 @@ import Filters from './components/Filters';
 import PokemonList from './components/PokemonList';
 import PokemonDetails from './components/PokemonDetails';
 import TrainerList from './components/TrainerList';
-import { listPokemons } from './services/pokemonApi';
+import PokemonForm from './components/PokemonForm';
+import { createPokemon, listPokemons } from './services/pokemonApi';
 import { trainers, types } from './data/staticData';
 import './css/App.css';
 
@@ -32,6 +33,7 @@ function App() {
   const [sortBy, setSortBy] = useState('id');
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [selected, setSelected] = useState(null);
+  const [showCreateForm, setShowCreateForm] = useState(false);
   const [favorites, setFavorites] = useState(() => loadFromStorage('pokedex:favorites', []));
   const [dark, setDark] = useState(() => loadFromStorage('pokedex:dark', false));
 
@@ -101,6 +103,12 @@ function App() {
     setSelected(source[Math.floor(Math.random() * source.length)]);
   };
 
+  const handleCreate = async (payload) => {
+    await createPokemon(payload);
+    setShowCreateForm(false);
+    await loadPokemons();
+  };
+
   return (
     <div className="app">
       <Header
@@ -125,6 +133,12 @@ function App() {
               onToggleFavorites={() => setOnlyFavorites((v) => !v)}
               onRandom={pickRandom}
             />
+
+            <div className="app__actions">
+              <button className="btn is-active" onClick={() => setShowCreateForm(true)}>
+                + Novo Pokémon
+              </button>
+            </div>
 
             {loading && <p className="app__status">Carregando Pokémon...</p>}
             {error && (
@@ -158,6 +172,15 @@ function App() {
           isFavorite={favorites.includes(selected.id)}
           onToggleFavorite={toggleFavorite}
           onClose={() => setSelected(null)}
+        />
+      )}
+
+      {showCreateForm && (
+        <PokemonForm
+          title="Cadastrar Pokémon"
+          submitLabel="Cadastrar"
+          onSubmit={handleCreate}
+          onCancel={() => setShowCreateForm(false)}
         />
       )}
 
