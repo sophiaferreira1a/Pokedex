@@ -1,0 +1,74 @@
+[
+  {
+    "_id": 0,
+    "name": "Typeless"
+  },
+  {
+    "_id": 1,
+    "name": "Normal"
+  },
+  {
+    "_id": 2,
+    "name": "Fire"
+  },
+  {
+    "_id": 3,
+    "name": "Water"
+  },
+  {
+    "_id": 4,
+    "name": "Grass"
+  },
+  {
+    "_id": 5,
+    "name": "Electric"
+  },
+  {
+    "_id": 6,
+    "name": "Ice"
+  },
+  {
+    "_id": 7,
+    "name": "Fighting"
+  },
+  {
+    "_id": 8,
+    "name": "Poison"
+  },
+  {
+    "_id": 9,
+    "name": "Ground"
+  },
+  {
+    "_id": 10,
+    "name": "Flying"
+  },
+  {
+    "_id": 11,
+    "name": "Psychic"
+  },
+  {
+    "_id": 12,
+    "name": "Bug"
+  },
+  {
+    "_id": 13,
+    "name": "Rock"
+  },
+  {
+    "_id": 14,
+    "name": "Ghost"
+  },
+  {
+    "_id": 15,
+    "name": "Dark"
+  },
+  {
+    "_id": 16,
+    "name": "Dragon"
+  },
+  {
+    "_id": 17,
+    "name": "Steel"
+  }
+]

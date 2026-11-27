@@ -1,0 +1,129 @@
+[
+  {
+    "_id": 1,
+    "name": "Ash",
+    "badges": 9,
+    "pokemonIds": [
+      25,
+      3,
+      6,
+      9,
+      131,
+      143
+    ]
+  },
+  {
+    "_id": 2,
+    "name": "Brock",
+    "badges": 1,
+    "pokemonIds": [
+      74,
+      95
+    ]
+  },
+  {
+    "_id": 3,
+    "name": "Misty",
+    "badges": 2,
+    "pokemonIds": [
+      120,
+      121
+    ]
+  },
+  {
+    "_id": 4,
+    "name": "Lt. Surge",
+    "badges": 3,
+    "pokemonIds": [
+      26
+    ]
+  },
+  {
+    "_id": 5,
+    "name": "Erika",
+    "badges": 4,
+    "pokemonIds": [
+      114,
+      70,
+      44
+    ]
+  },
+  {
+    "_id": 6,
+    "name": "Koga",
+    "badges": 5,
+    "pokemonIds": [
+      48,
+      48,
+      48,
+      49
+    ]
+  },
+  {
+    "_id": 7,
+    "name": "Sabrina",
+    "badges": 6,
+    "pokemonIds": [
+      63,
+      64,
+      65
+    ]
+  },
+  {
+    "_id": 8,
+    "name": "Blaine",
+    "badges": 7,
+    "pokemonIds": [
+      38,
+      78,
+      59
+    ]
+  },
+  {
+    "_id": 9,
+    "name": "Giovanni",
+    "badges": 8,
+    "pokemonIds": [
+      51,
+      53,
+      31,
+      34,
+      112
+    ]
+  },
+  {
+    "_id": 10,
+    "name": "Gary",
+    "badges": 9,
+    "pokemonIds": [
+      28,
+      65,
+      103,
+      82,
+      38,
+      134
+    ]
+  },
+  {
+    "_id": 11,
+    "name": "Team Rocket",
+    "badges": 0,
+    "pokemonIds": [
+      23,
+      52,
+      109
+    ]
+  },
+  {
+    "_id": 12,
+    "name": "Lance",
+    "badges": 9,
+    "pokemonIds": [
+      130,
+      148,
+      149,
+      142,
+      149
+    ]
+  }
+]
