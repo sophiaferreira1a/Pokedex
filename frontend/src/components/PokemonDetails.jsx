@@ -6,7 +6,7 @@ import { getTypeColor } from '../utils/typeColors'
 import { formatId } from '../utils/pokemonImage'
 import '../css/PokemonDetails.css'
 
-function PokemonDetails({ pokemon, trainers, isFavorite, onToggleFavorite, onEdit, onClose }) {
+function PokemonDetails({ pokemon, trainers, isFavorite, onToggleFavorite, onEdit, onDelete, onClose }) {
   // Fecha o modal com a tecla ESC
   useEffect(() => {
     const handleKey = (e) => e.key === 'Escape' && onClose()
@@ -49,6 +49,11 @@ function PokemonDetails({ pokemon, trainers, isFavorite, onToggleFavorite, onEdi
               {onEdit && (
                 <button className="btn" onClick={() => onEdit(pokemon)}>
                   Editar
+                </button>
+              )}
+              {onDelete && (
+                <button className="btn btn--danger" onClick={() => onDelete(pokemon)}>
+                  Excluir
                 </button>
               )}
             </div>

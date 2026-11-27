@@ -6,7 +6,7 @@ import PokemonList from './components/PokemonList';
 import PokemonDetails from './components/PokemonDetails';
 import TrainerList from './components/TrainerList';
 import PokemonForm from './components/PokemonForm';
-import { createPokemon, listPokemons, updatePokemon } from './services/pokemonApi';
+import { createPokemon, deletePokemon, listPokemons, updatePokemon } from './services/pokemonApi';
 import { trainers, types } from './data/staticData';
 import './css/App.css';
 
@@ -117,6 +117,19 @@ function App() {
     await loadPokemons();
   };
 
+  const handleDelete = async (pokemonToDelete) => {
+    const confirmed = window.confirm(`Deseja realmente excluir ${pokemonToDelete.name}?`);
+    if (!confirmed) return;
+
+    try {
+      await deletePokemon(pokemonToDelete.id);
+      setSelected(null);
+      await loadPokemons();
+    } catch (err) {
+      window.alert(err.message || 'Não foi possível excluir o Pokémon.');
+    }
+  };
+
   return (
     <div className="app">
       <Header
@@ -183,6 +196,7 @@ function App() {
             setSelected(null);
             setEditingPokemon(pokemonToEdit);
           }}
+          onDelete={handleDelete}
           onClose={() => setSelected(null)}
         />
       )}
