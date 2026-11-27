@@ -1,85 +1,105 @@
-import { useEffect, useMemo, useState } from 'react'
-import data from './data/pokedex-data.json'
-import Header from './components/Header'
-import SearchBar from './components/SearchBar'
-import Filters from './components/Filters'
-import PokemonList from './components/PokemonList'
-import PokemonDetails from './components/PokemonDetails'
-import TrainerList from './components/TrainerList'
-import './css/App.css'
-
-const { pokemon, types, trainers } = data
+import { useEffect, useMemo, useState } from 'react';
+import Header from './components/Header';
+import SearchBar from './components/SearchBar';
+import Filters from './components/Filters';
+import PokemonList from './components/PokemonList';
+import PokemonDetails from './components/PokemonDetails';
+import TrainerList from './components/TrainerList';
+import { listPokemons } from './services/pokemonApi';
+import { trainers, types } from './data/staticData';
+import './css/App.css';
 
 // O tipo "Typeless" não é usado pelos Pokémon, então fica fora do filtro
-const filterTypes = types.filter((t) => t.name !== 'Typeless')
+const filterTypes = types.filter((t) => t.name !== 'Typeless');
 
 // Lê do localStorage de forma segura
 function loadFromStorage(key, fallback) {
   try {
-    const saved = localStorage.getItem(key)
-    return saved ? JSON.parse(saved) : fallback
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
   } catch {
-    return fallback
+    return fallback;
   }
 }
 
 function App() {
-  const [view, setView] = useState('pokedex')
-  const [search, setSearch] = useState('')
-  const [selectedType, setSelectedType] = useState('all')
-  const [sortBy, setSortBy] = useState('id')
-  const [onlyFavorites, setOnlyFavorites] = useState(false)
-  const [selected, setSelected] = useState(null)
-  const [favorites, setFavorites] = useState(() => loadFromStorage('pokedex:favorites', []))
-  const [dark, setDark] = useState(() => loadFromStorage('pokedex:dark', false))
+  const [pokemon, setPokemon] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [view, setView] = useState('pokedex');
+  const [search, setSearch] = useState('');
+  const [selectedType, setSelectedType] = useState('all');
+  const [sortBy, setSortBy] = useState('id');
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const [selected, setSelected] = useState(null);
+  const [favorites, setFavorites] = useState(() => loadFromStorage('pokedex:favorites', []));
+  const [dark, setDark] = useState(() => loadFromStorage('pokedex:dark', false));
+
+  async function loadPokemons() {
+    try {
+      setLoading(true);
+      setError('');
+      const data = await listPokemons();
+      setPokemon(data);
+    } catch (err) {
+      setError(err.message || 'Não foi possível carregar os Pokémon.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadPokemons();
+  }, []);
 
   // Persiste favoritos
   useEffect(() => {
-    localStorage.setItem('pokedex:favorites', JSON.stringify(favorites))
-  }, [favorites])
+    localStorage.setItem('pokedex:favorites', JSON.stringify(favorites));
+  }, [favorites]);
 
   // Persiste e aplica o tema
   useEffect(() => {
-    localStorage.setItem('pokedex:dark', JSON.stringify(dark))
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  }, [dark])
+    localStorage.setItem('pokedex:dark', JSON.stringify(dark));
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }, [dark]);
 
   // Estado derivado: lista filtrada + ordenada
   const visiblePokemon = useMemo(() => {
-    const term = search.trim().toLowerCase().replace('#', '')
+    const term = search.trim().toLowerCase().replace('#', '');
 
     const filtered = pokemon.filter((p) => {
       const matchesSearch =
         term === '' ||
         p.name.toLowerCase().includes(term) ||
         String(p.id) === term ||
-        String(p.id).padStart(3, '0').includes(term)
+        String(p.id).padStart(3, '0').includes(term);
 
       const matchesType =
-        selectedType === 'all' || p.types.some((t) => t.name === selectedType)
+        selectedType === 'all' || p.types.some((t) => t.name === selectedType);
 
-      const matchesFav = !onlyFavorites || favorites.includes(p.id)
+      const matchesFav = !onlyFavorites || favorites.includes(p.id);
 
-      return matchesSearch && matchesType && matchesFav
-    })
+      return matchesSearch && matchesType && matchesFav;
+    });
 
     return [...filtered].sort((a, b) => {
-      if (sortBy === 'id') return a.id - b.id
-      if (sortBy === 'name') return a.name.localeCompare(b.name)
-      return b.stats[sortBy] - a.stats[sortBy] // atributos: maior primeiro
-    })
-  }, [search, selectedType, sortBy, onlyFavorites, favorites])
+      if (sortBy === 'id') return a.id - b.id;
+      if (sortBy === 'name') return a.name.localeCompare(b.name);
+      return b.stats[sortBy] - a.stats[sortBy]; // atributos: maior primeiro
+    });
+  }, [pokemon, search, selectedType, sortBy, onlyFavorites, favorites]);
 
   const toggleFavorite = (id) => {
     setFavorites((current) =>
       current.includes(id) ? current.filter((f) => f !== id) : [...current, id],
-    )
-  }
+    );
+  };
 
   const pickRandom = () => {
-    const source = visiblePokemon.length > 0 ? visiblePokemon : pokemon
-    setSelected(source[Math.floor(Math.random() * source.length)])
-  }
+    const source = visiblePokemon.length > 0 ? visiblePokemon : pokemon;
+    if (source.length === 0) return;
+    setSelected(source[Math.floor(Math.random() * source.length)]);
+  };
 
   return (
     <div className="app">
@@ -105,13 +125,26 @@ function App() {
               onToggleFavorites={() => setOnlyFavorites((v) => !v)}
               onRandom={pickRandom}
             />
-            <p className="app__count">{visiblePokemon.length} Pokémon encontrado(s)</p>
-            <PokemonList
-              pokemon={visiblePokemon}
-              favorites={favorites}
-              onSelect={setSelected}
-              onToggleFavorite={toggleFavorite}
-            />
+
+            {loading && <p className="app__status">Carregando Pokémon...</p>}
+            {error && (
+              <div className="app__status app__status--error">
+                <p>{error}</p>
+                <button className="btn" onClick={loadPokemons}>Tentar novamente</button>
+              </div>
+            )}
+
+            {!loading && !error && (
+              <>
+                <p className="app__count">{visiblePokemon.length} Pokémon encontrado(s)</p>
+                <PokemonList
+                  pokemon={visiblePokemon}
+                  favorites={favorites}
+                  onSelect={setSelected}
+                  onToggleFavorite={toggleFavorite}
+                />
+              </>
+            )}
           </>
         ) : (
           <TrainerList trainers={trainers} pokemon={pokemon} onSelectPokemon={setSelected} />
@@ -129,10 +162,10 @@ function App() {
       )}
 
       <footer className="app__footer">
-        Dados: pokedex-data.json · Imagens: PokéAPI sprites
+        Dados: API Spring Boot + MongoDB · Imagens: PokéAPI sprites
       </footer>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
