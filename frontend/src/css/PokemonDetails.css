@@ -25,6 +25,7 @@
 .modal__body { padding: 20px 24px 26px; }
 .modal__title { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .modal__title h2 { font-size: 1.8rem; }
+.modal__actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .modal__fav { background: var(--bg); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px; }
 .modal__fav.is-fav { color: #f59e0b; border-color: #f59e0b; }
 .modal__types { display: flex; gap: 8px; margin: 10px 0 18px; }

@@ -6,7 +6,7 @@ import PokemonList from './components/PokemonList';
 import PokemonDetails from './components/PokemonDetails';
 import TrainerList from './components/TrainerList';
 import PokemonForm from './components/PokemonForm';
-import { createPokemon, listPokemons } from './services/pokemonApi';
+import { createPokemon, listPokemons, updatePokemon } from './services/pokemonApi';
 import { trainers, types } from './data/staticData';
 import './css/App.css';
 
@@ -34,6 +34,7 @@ function App() {
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [selected, setSelected] = useState(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
+  const [editingPokemon, setEditingPokemon] = useState(null);
   const [favorites, setFavorites] = useState(() => loadFromStorage('pokedex:favorites', []));
   const [dark, setDark] = useState(() => loadFromStorage('pokedex:dark', false));
 
@@ -109,6 +110,13 @@ function App() {
     await loadPokemons();
   };
 
+  const handleEdit = async (payload) => {
+    const updated = await updatePokemon(editingPokemon.id, payload);
+    setEditingPokemon(null);
+    setSelected(updated);
+    await loadPokemons();
+  };
+
   return (
     <div className="app">
       <Header
@@ -171,6 +179,10 @@ function App() {
           trainers={trainers}
           isFavorite={favorites.includes(selected.id)}
           onToggleFavorite={toggleFavorite}
+          onEdit={(pokemonToEdit) => {
+            setSelected(null);
+            setEditingPokemon(pokemonToEdit);
+          }}
           onClose={() => setSelected(null)}
         />
       )}
@@ -181,6 +193,16 @@ function App() {
           submitLabel="Cadastrar"
           onSubmit={handleCreate}
           onCancel={() => setShowCreateForm(false)}
+        />
+      )}
+
+      {editingPokemon && (
+        <PokemonForm
+          title={`Editar ${editingPokemon.name}`}
+          submitLabel="Salvar alterações"
+          initialPokemon={editingPokemon}
+          onSubmit={handleEdit}
+          onCancel={() => setEditingPokemon(null)}
         />
       )}
 

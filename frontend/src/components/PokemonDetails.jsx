@@ -6,7 +6,7 @@ import { getTypeColor } from '../utils/typeColors'
 import { formatId } from '../utils/pokemonImage'
 import '../css/PokemonDetails.css'
 
-function PokemonDetails({ pokemon, trainers, isFavorite, onToggleFavorite, onClose }) {
+function PokemonDetails({ pokemon, trainers, isFavorite, onToggleFavorite, onEdit, onClose }) {
   // Fecha o modal com a tecla ESC
   useEffect(() => {
     const handleKey = (e) => e.key === 'Escape' && onClose()
@@ -39,12 +39,19 @@ function PokemonDetails({ pokemon, trainers, isFavorite, onToggleFavorite, onClo
         <div className="modal__body">
           <div className="modal__title">
             <h2>{name}</h2>
-            <button
-              className={`modal__fav ${isFavorite ? 'is-fav' : ''}`}
-              onClick={() => onToggleFavorite(id)}
-            >
-              {isFavorite ? '★ Favorito' : '☆ Favoritar'}
-            </button>
+            <div className="modal__actions">
+              <button
+                className={`modal__fav ${isFavorite ? 'is-fav' : ''}`}
+                onClick={() => onToggleFavorite(id)}
+              >
+                {isFavorite ? '★ Favorito' : '☆ Favoritar'}
+              </button>
+              {onEdit && (
+                <button className="btn" onClick={() => onEdit(pokemon)}>
+                  Editar
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="modal__types">
